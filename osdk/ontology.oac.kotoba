@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1910
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cokeovenoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1910")
+  (:iri-base "https://itonami.cloud/ns/coke-oven-operations#")
+
+  (class :coke-oven-operations/RawMaterialIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/intakeId)
+    (:required [:coke-oven-operations/intakeId :coke-oven-operations/supplierName :coke-oven-operations/materialGrade :coke-oven-operations/tonnageReceived :coke-oven-operations/ashContentPercent :coke-oven-operations/volatileMatterPercent :coke-oven-operations/intakeTimestamp])
+    (:invariant "No production run may transition to in-progress status unless all linked SafetyGate records have approvalStatus of 'approved' and automatedA")
+    (:meaning "governor"))
+
+  (class :coke-oven-operations/ProductionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/runId)
+    (:required [:coke-oven-operations/runId :coke-oven-operations/furnaceId :coke-oven-operations/scheduledStartTime :coke-oven-operations/actualStartTime :coke-oven-operations/targetCokeTonnage :coke-oven-operations/actualCokeTonnage :coke-oven-operations/peakTemperatureCelsius :coke-oven-operations/intakeId :coke-oven-operations/gateId])
+    (:invariant "Any EmissionsComplianceLog with exceedanceFlag=true must have reportingStatus of 'violation-escalated' within 24 hours of measurementTimesta")
+    (:meaning "invariant-enforcer"))
+
+  (class :coke-oven-operations/ByproductRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/byproductId)
+    (:required [:coke-oven-operations/byproductId :coke-oven-operations/byproductType :coke-oven-operations/quantityTonnes :coke-oven-operations/qualityGrade :coke-oven-operations/dispositionStatus :coke-oven-operations/revenueEstimate :coke-oven-operations/collectionTimestamp :coke-oven-operations/runId])
+    (:invariant "A RawMaterialIntake cannot be linked to a ProductionRun unless verificationPassed is true and ashContentPercent is below the configured spec")
+    (:meaning "validation-gate"))
+
+  (class :coke-oven-operations/EmissionsComplianceLog
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/complianceLogId)
+    (:required [:coke-oven-operations/complianceLogId :coke-oven-operations/pollutantType :coke-oven-operations/measuredConcentration :coke-oven-operations/permitThreshold :coke-oven-operations/exceedanceFlag :coke-oven-operations/measurementTimestamp :coke-oven-operations/reportingStatus :coke-oven-operations/runId])
+    (:invariant "An OperatorIdentity with activeStatus=false or certificationExpiry in the past cannot approve any SafetyGate or transition any ProductionRun")
+    (:meaning "access-control"))
+
+  (class :coke-oven-operations/SafetyGate
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/gateId)
+    (:required [:coke-oven-operations/gateId :coke-oven-operations/gateName :coke-oven-operations/requiredApproverRole :coke-oven-operations/automatedApprovalAllowed :coke-oven-operations/lastApprovalTimestamp :coke-oven-operations/approvalStatus :coke-oven-operations/escalationLevel :coke-oven-operations/operatorId])
+    (:invariant "A ByproductRecord with dispositionStatus of 'sold' must have a non-null revenueEstimate and a collectionTimestamp prior to the current time.")
+    (:meaning "lifecycle-tracker"))
+
+  (class :coke-oven-operations/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:coke-oven-operations/DomainGovernedArtifact])
+    (:primary-key :coke-oven-operations/operatorId)
+    (:required [:coke-oven-operations/operatorId :coke-oven-operations/displayName :coke-oven-operations/role :coke-oven-operations/certificationExpiry :coke-oven-operations/activeStatus :coke-oven-operations/lastLoginTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An identity record for a plant operator or shift supervisor with role-based permissions and certification status."))
+
+  (relation :coke-oven-operations/intakeFeedsProductionRun
+    (:from :coke-oven-operations/RawMaterialIntake)
+    (:to :coke-oven-operations/ProductionRun)
+    (:foreign-key :coke-oven-operations/intakeId))
+
+  (relation :coke-oven-operations/runGeneratesByproduct
+    (:from :coke-oven-operations/ProductionRun)
+    (:to :coke-oven-operations/ByproductRecord)
+    (:foreign-key :coke-oven-operations/runId))
+
+  (relation :coke-oven-operations/runEmitsComplianceLog
+    (:from :coke-oven-operations/ProductionRun)
+    (:to :coke-oven-operations/EmissionsComplianceLog)
+    (:foreign-key :coke-oven-operations/runId))
+
+  (relation :coke-oven-operations/gateGatesProductionRun
+    (:from :coke-oven-operations/SafetyGate)
+    (:to :coke-oven-operations/ProductionRun)
+    (:foreign-key :coke-oven-operations/gateId))
+
+  (relation :coke-oven-operations/operatorApprovesGate
+    (:from :coke-oven-operations/OperatorIdentity)
+    (:to :coke-oven-operations/SafetyGate)
+    (:foreign-key :coke-oven-operations/operatorId))
+
+  (action :coke-oven-operations/verify-raw-material-intake
+    (:target :coke-oven-operations/RawMaterialIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run quality verification checks on a raw material intake record against specification thresholds and mark verification status."))
+
+  (action :coke-oven-operations/propose-production-run
+    (:target :coke-oven-operations/ProductionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new production run proposal with scheduled parameters, linking to available raw material intake records."))
+
+  (action :coke-oven-operations/approve-production-run
+    (:target :coke-oven-operations/ProductionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a proposed production run after all required safety gates are satisfied and human sign-off is recorded."))
+
+  (action :coke-oven-operations/log-emissions-measurement
+    (:target :coke-oven-operations/EmissionsComplianceLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an emissions measurement against permit thresholds and automatically flag exceedances for escalation."))
+
+  (action :coke-oven-operations/escalate-emissions-violation
+    (:target :coke-oven-operations/EmissionsComplianceLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a flagged emissions exceedance to regulatory reporting and notify the plant manager."))
+
+  (action :coke-oven-operations/certify-operator-identity
+    (:target :coke-oven-operations/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update an operator's certification status and expiry date following a safety training completion."))
+
+)
