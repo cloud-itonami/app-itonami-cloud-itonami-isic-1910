@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isic1910SchemeEntry } from './Isic1910SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RawMaterialIntake {
+export namespace Isic1910Receipt {
   export type PropertyKeys =
-    | 'ashContentPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'intakeTimestamp'
-    | 'materialGrade'
-    | 'supplierName'
-    | 'tonnageReceived'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volatileMatterPercent';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly productionRuns: ProductionRun.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1910SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AshContentPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ashContentPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +70,39 @@ export namespace RawMaterialIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaterialGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierName'
+     *   display name: 'RootCid'
      */
-    readonly supplierName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TonnageReceived'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tonnageReceived: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace RawMaterialIntake {
     /**
      *   property status: active
      *
-     *   display name: 'VolatileMatterPercent'
+     *   display name: 'VerifiedAt'
      */
-    readonly volatileMatterPercent: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RawMaterialIntake, RawMaterialIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1910Receipt, Isic1910Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
-  > = $Osdk.Instance<RawMaterialIntake, OPTIONS, K>;
+    K extends keyof Isic1910Receipt.Props = keyof Isic1910Receipt.Props,
+  > = $Osdk.Instance<Isic1910Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
+    K extends keyof Isic1910Receipt.Props = keyof Isic1910Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RawMaterialIntake extends $ObjectTypeDefinition {
+export interface Isic1910Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RawMaterialIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic1910Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RawMaterialIntake.ObjectSet;
-    props: RawMaterialIntake.Props;
-    linksType: RawMaterialIntake.Links;
-    strictProps: RawMaterialIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'RawMaterialIntake';
-    description: 'A verified intake record for coal or other raw materials entering the coke-oven plant, including quality assay results and supplier provenance.';
-    displayName: 'Raw Material Intake Record';
+    objectSet: Isic1910Receipt.ObjectSet;
+    props: Isic1910Receipt.Props;
+    linksType: Isic1910Receipt.Links;
+    strictProps: Isic1910Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1910Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1910.';
+    displayName: 'ISIC-1910 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionRuns: $ObjectMetadata.Link<ProductionRun, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1910SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AshContentPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      ashContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +205,39 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'ReceiptId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierName'
+       *   display name: 'RootCid'
        */
-      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TonnageReceived'
+       *   display name: 'SchemeEntryId'
        */
-      tonnageReceived: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolatileMatterPercent'
+       *   display name: 'VerifiedAt'
        */
-      volatileMatterPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RawMaterialIntake';
+    rid: 'ri.Isic1910Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RawMaterialIntake = {
+export const Isic1910Receipt = {
   type: 'object',
-  apiName: 'RawMaterialIntake',
+  apiName: 'Isic1910Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RawMaterialIntake',
+    rid: 'ri.Isic1910Receipt',
   },
-} satisfies RawMaterialIntake & { internalDoNotUseMetadata: { rid: string } } as RawMaterialIntake;
+} satisfies Isic1910Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1910Receipt;
