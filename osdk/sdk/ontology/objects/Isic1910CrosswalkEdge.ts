@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isic1910ConceptNode } from './Isic1910ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ByproductRecord {
+export namespace Isic1910CrosswalkEdge {
   export type PropertyKeys =
-    | 'byproductId'
-    | 'byproductType'
-    | 'collectionTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispositionStatus'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'qualityGrade'
-    | 'quantityTonnes'
-    | 'revenueEstimate'
-    | 'runId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceRun: $SingleLinkAccessor<ProductionRun>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1910ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ByproductId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly byproductId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ByproductType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly byproductType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CollectionTimestamp'
-     */
-    readonly collectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +58,9 @@ export namespace ByproductRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DispositionStatus'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispositionStatus: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,27 +82,33 @@ export namespace ByproductRecord {
     /**
      *   property status: active
      *
-     *   display name: 'QualityGrade'
+     *   display name: 'MappingRelation'
      */
-    readonly qualityGrade: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityTonnes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quantityTonnes: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevenueEstimate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revenueEstimate: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace ByproductRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ByproductRecord, ByproductRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1910CrosswalkEdge, Isic1910CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ByproductRecord.Props = keyof ByproductRecord.Props,
-  > = $Osdk.Instance<ByproductRecord, OPTIONS, K>;
+    K extends keyof Isic1910CrosswalkEdge.Props = keyof Isic1910CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1910CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ByproductRecord.Props = keyof ByproductRecord.Props,
+    K extends keyof Isic1910CrosswalkEdge.Props = keyof Isic1910CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ByproductRecord extends $ObjectTypeDefinition {
+export interface Isic1910CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ByproductRecord';
-  primaryKeyApiName: 'byproductId';
+  apiName: 'Isic1910CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ByproductRecord.ObjectSet;
-    props: ByproductRecord.Props;
-    linksType: ByproductRecord.Links;
-    strictProps: ByproductRecord.StrictProps;
-    requiredProps: 'byproductId';
-    apiName: 'ByproductRecord';
-    description: 'A record of a byproduct stream (tar, ammonia, sulfur, benzol) generated during a production run, with quality and disposition tracking.';
-    displayName: 'Byproduct Record';
+    objectSet: Isic1910CrosswalkEdge.ObjectSet;
+    props: Isic1910CrosswalkEdge.Props;
+    linksType: Isic1910CrosswalkEdge.Links;
+    strictProps: Isic1910CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1910CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1910 concepts to external registries.';
+    displayName: 'ISIC-1910 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,36 +160,30 @@ export interface ByproductRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceRun: $ObjectMetadata.Link<ProductionRun, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1910ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'byproductId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ByproductId'
+       *   display name: 'CanonicalTargetId'
        */
-      byproductId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ByproductType'
+       *   display name: 'ConceptNodeId'
        */
-      byproductType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CollectionTimestamp'
-       */
-      collectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +193,9 @@ export interface ByproductRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispositionStatus'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispositionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +217,33 @@ export interface ByproductRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualityGrade'
+       *   display name: 'MappingRelation'
        */
-      qualityGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityTonnes'
+       *   display name: 'OntologyVerificationState'
        */
-      quantityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevenueEstimate'
+       *   display name: 'RepositoryAnchorId'
        */
-      revenueEstimate: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'TargetConceptCode'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface ByproductRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ByproductRecord';
+    rid: 'ri.Isic1910CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'byproductId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ByproductRecord = {
+export const Isic1910CrosswalkEdge = {
   type: 'object',
-  apiName: 'ByproductRecord',
+  apiName: 'Isic1910CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'byproductId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ByproductRecord',
+    rid: 'ri.Isic1910CrosswalkEdge',
   },
-} satisfies ByproductRecord & { internalDoNotUseMetadata: { rid: string } } as ByproductRecord;
+} satisfies Isic1910CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1910CrosswalkEdge;

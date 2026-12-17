@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace proposeProductionRun {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actualCokeTonnage: {
-      displayName: 'ActualCokeTonnage';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    actualStartTime: {
-      displayName: 'ActualStartTime';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,53 +53,41 @@ export namespace proposeProductionRun {
       nullable: false;
       type: 'string';
     };
-    furnaceId: {
-      displayName: 'FurnaceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    intakeId: {
-      displayName: 'IntakeId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    peakTemperatureCelsius: {
-      displayName: 'PeakTemperatureCelsius';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    runId: {
-      displayName: 'RunId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    scheduledStartTime: {
-      displayName: 'ScheduledStartTime';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    targetCokeTonnage: {
-      displayName: 'TargetCokeTonnage';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,12 +104,16 @@ export namespace proposeProductionRun {
   };
 
   /**
-   * Create a new production run proposal with scheduled parameters, linking to available raw material intake records.
+   * Deterministically register a ISIC-1910 concept node from the official codebook.
    */
   export interface Params {
-    readonly actualCokeTonnage?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly actualStartTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,21 +121,17 @@ export namespace proposeProductionRun {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly furnaceId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly peakTemperatureCelsius?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStartTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetCokeTonnage?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace proposeProductionRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new production run proposal with scheduled parameters, linking to available raw material intake records.
+     * Deterministically register a ISIC-1910 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: proposeProductionRun.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<proposeProductionRun.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new production run proposal with scheduled parameters, linking to available raw material intake records.
+ * Deterministically register a ISIC-1910 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [actualCokeTonnage]
- * @param {ActionParam.PrimitiveType<"timestamp">} actualStartTime
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} furnaceId
- * @param {ActionParam.PrimitiveType<"string">} [gateId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [intakeId]
- * @param {ActionParam.PrimitiveType<"double">} [peakTemperatureCelsius]
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStartTime
- * @param {ActionParam.PrimitiveType<"double">} [targetCokeTonnage]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface proposeProductionRun extends ActionDefinition<proposeProductionRun.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'proposeProductionRun';
-    description: 'Create a new production run proposal with scheduled parameters, linking to available raw material intake records.';
-    displayName: 'Propose Production Run';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1910 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ProductionRun: {
+      Isic1910ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: proposeProductionRun.ParamsDefinition;
-    rid: 'ri.action.propose-production-run';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'propose-production-run';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: proposeProductionRun.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'proposeProductionRun';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'propose-production-run';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const proposeProductionRun: proposeProductionRun = {
-  apiName: 'proposeProductionRun',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'propose-production-run',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

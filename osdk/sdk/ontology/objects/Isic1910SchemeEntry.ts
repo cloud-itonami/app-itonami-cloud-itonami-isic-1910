@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RawMaterialIntake } from './RawMaterialIntake.js';
-import type { ByproductRecord } from './ByproductRecord.js';
-import type { EmissionsComplianceLog } from './EmissionsComplianceLog.js';
-import type { SafetyGate } from './SafetyGate.js';
+import type { Isic1910ConceptNode } from './Isic1910ConceptNode.js';
+import type { Isic1910Receipt } from './Isic1910Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionRun {
+export namespace Isic1910SchemeEntry {
   export type PropertyKeys =
-    | 'actualCokeTonnage'
-    | 'actualStartTime'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'furnaceId'
-    | 'gateId'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'peakTemperatureCelsius'
-    | 'runId'
-    | 'scheduledStartTime'
-    | 'targetCokeTonnage'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly byproductRecords: ByproductRecord.ObjectSet;
-    readonly complianceLogs: EmissionsComplianceLog.ObjectSet;
-    readonly intakeRecords: $SingleLinkAccessor<RawMaterialIntake>;
-    readonly requiredGate: $SingleLinkAccessor<SafetyGate>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1910ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1910Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualCokeTonnage'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly actualCokeTonnage: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActualStartTime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualStartTime: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,51 +82,39 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'FurnaceId'
-     */
-    readonly furnaceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeakTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly peakTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RevisionLabel'
      */
-    readonly runId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStartTime'
+     *   display name: 'SchemeCode'
      */
-    readonly scheduledStartTime: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetCokeTonnage'
+     *   display name: 'SchemeEntryId'
      */
-    readonly targetCokeTonnage: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace ProductionRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionRun, ProductionRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1910SchemeEntry, Isic1910SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
-  > = $Osdk.Instance<ProductionRun, OPTIONS, K>;
+    K extends keyof Isic1910SchemeEntry.Props = keyof Isic1910SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1910SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
+    K extends keyof Isic1910SchemeEntry.Props = keyof Isic1910SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionRun extends $ObjectTypeDefinition {
+export interface Isic1910SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isic1910SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionRun.ObjectSet;
-    props: ProductionRun.Props;
-    linksType: ProductionRun.Links;
-    strictProps: ProductionRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ProductionRun';
-    description: 'A scheduled or in-progress coke-oven production run, tracking furnace charge, temperature profile, and output yield.';
-    displayName: 'Production Run';
+    objectSet: Isic1910SchemeEntry.ObjectSet;
+    props: Isic1910SchemeEntry.Props;
+    linksType: Isic1910SchemeEntry.Links;
+    strictProps: Isic1910SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1910SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1910).';
+    displayName: 'ISIC-1910 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,33 +166,39 @@ export interface ProductionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      byproductRecords: $ObjectMetadata.Link<ByproductRecord, true>;
-      complianceLogs: $ObjectMetadata.Link<EmissionsComplianceLog, true>;
-      intakeRecords: $ObjectMetadata.Link<RawMaterialIntake, false>;
-      requiredGate: $ObjectMetadata.Link<SafetyGate, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1910ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1910Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualCokeTonnage'
+       *   display name: 'CanonicalParentScheme'
        */
-      actualCokeTonnage: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActualStartTime'
+       *   display name: 'CanonicalTargetId'
        */
-      actualStartTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,51 +220,39 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FurnaceId'
-       */
-      furnaceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeakTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      peakTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RevisionLabel'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStartTime'
+       *   display name: 'SchemeCode'
        */
-      scheduledStartTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetCokeTonnage'
+       *   display name: 'SchemeEntryId'
        */
-      targetCokeTonnage: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface ProductionRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionRun';
+    rid: 'ri.Isic1910SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionRun = {
+export const Isic1910SchemeEntry = {
   type: 'object',
-  apiName: 'ProductionRun',
+  apiName: 'Isic1910SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionRun',
+    rid: 'ri.Isic1910SchemeEntry',
   },
-} satisfies ProductionRun & { internalDoNotUseMetadata: { rid: string } } as ProductionRun;
+} satisfies Isic1910SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1910SchemeEntry;
